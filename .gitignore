@@ -6,7 +6,7 @@ venv/
 
 # Environment variables
 .env
-
+uv.lock
 
 # IDE
 .vscode/
