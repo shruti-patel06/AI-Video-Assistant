@@ -3,13 +3,14 @@ import yt_dlp
 from pydub import AudioSegment
 
 
-# Keep downloaded audio in one place.
+# Keep source downloads together so generated media can be ignored by Git.
 DOWNLOAD_DIR = 'downloades'
 os.makedirs(DOWNLOAD_DIR,exist_ok = True)
 
 def download_youtube_audio(url :str) ->str:
     """Download a video's audio and save it as WAV."""
     output_path = os.path.join(DOWNLOAD_DIR, "%(title)s.%(ext)s")
+    # Prefer the best available audio and let FFmpeg extract it to WAV.
     ydl_opts = {
         "format": "bestaudio/best",
         "outtmpl": output_path,
@@ -27,9 +28,9 @@ def download_youtube_audio(url :str) ->str:
         filename = ydl.prepare_filename(info).replace(".webm", ".wav").replace(".m4a", ".wav")
     return filename
 
-data = download_youtube_audio("https://www.youtube.com/watch?v=lOIiZD4iuto")
+# data = download_youtube_audio("https://www.youtube.com/watch?v=lOIiZD4iuto")
 
-# Normalize audio for downstream processing: mono, 16 kHz WAV.
+# Normalize audio to mono, 16 kHz WAV for consistent downstream processing.
 def convert_to_wav(input_path: str) -> str:
     """Convert an audio or video file to WAV format."""
     output_path = os.path.splitext(input_path)[0] + "_converted.wav"
@@ -38,11 +39,12 @@ def convert_to_wav(input_path: str) -> str:
     audio.export(output_path, format="wav")
     return output_path
 
-data_converted = convert_to_wav(data)
+# data_converted = convert_to_wav(data)
 
 def chunk_audio(wav_path :str, chunk_minutes : int = 10)-> list :
     """Split a WAV file into chunks of the requested duration."""
     audio = AudioSegment.from_wav(wav_path)
+    # pydub uses milliseconds for slicing AudioSegment objects.
     chunk_ms = chunk_minutes * 60 * 1000
 
     chunks = []
@@ -54,7 +56,7 @@ def chunk_audio(wav_path :str, chunk_minutes : int = 10)-> list :
         chunks.append(chunk_path)
     return chunks
 
-print(chunk_audio(data_converted))
+# print(chunk_audio(data_converted))
 
 
 def process_input (source :str)->list:
