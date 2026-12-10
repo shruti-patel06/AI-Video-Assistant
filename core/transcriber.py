@@ -1,3 +1,8 @@
+# Whisper for English transcription or translation
+# Sarvam AI for Hinglish transcription translated into English
+# Multiple audio chunks in one complete transcription
+
+
 import whisper
 import os 
 import requests

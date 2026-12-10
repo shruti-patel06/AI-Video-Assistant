@@ -1,5 +1,7 @@
 # Actionableitems, decision, questions
 
+from dotenv import load_dotenv
+load_dotenv()
 import os
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
@@ -8,6 +10,7 @@ from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 
 def get_llm():
     """Create the Groq chat model configured for meeting analysis."""
+
     return ChatGroq(model="openai/gpt-oss-120b", groq_api_key = os.getenv("GROQ_API_KEY"))
 
 def build_chain(system_prompt : str):
@@ -18,7 +21,7 @@ def build_chain(system_prompt : str):
     | RunnableLambda(lambda x : {"text" : x}) 
     | ChatPromptTemplate.from_messages([
             ("system",system_prompt),
-            ("human",{text}),
+            ("human","{text}"),
         ])
     | llm
     | StrOutputParser()

@@ -28,3 +28,7 @@ logs/
 .DS_Store
 Thumbs.db
 downloades/
+notes.txt
+sample.txt
+notes.md
+vector_db/

@@ -15,12 +15,12 @@ torchaudio                # Audio utilities for PyTorch
 # ── Translation (Hindi → English) ─────────────────────────────────────────────
 deep-translator           # Lightweight translation wrapper (Google backend)
 
-# ── LLM Orchestration — LangChain LCEL + Mistral ──────────────────────────────
+# ── LLM Orchestration — LangChain LCEL  ──────────────────────────────
 langchain
 langchain-core
 langchain-community
 langchain-groq        # LangChain wrapper for Groq API
-mistralai                  # Official Mistral Python client
+langchain_chroma
 
 # ── RAG Pipeline ──────────────────────────────────────────────────────────────
 chromadb                   # Local vector store
