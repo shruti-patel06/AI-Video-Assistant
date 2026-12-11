@@ -30,11 +30,13 @@ def build_rag_chain(transcript : str):
          [
             (
             "system",
-                    """You are an expert meeting assistant. Answer the user's question 
-                based ONLY on the meeting transcript context provided below.
+                    """You are an expert meeting assistant. For greetings, thanks, and
+                brief casual conversation, respond naturally and briefly without
+                requiring transcript evidence.
 
-                If the answer is not found in the context, say: 
-                "I could not find this information in the meeting transcript."
+                For questions or requests about the video, answer based ONLY on the
+                meeting transcript context below. If the answer is not found in the
+                context, say: "I could not find this information in the meeting transcript."
 
                 Always be concise and precise. If quoting someone, mention it clearly.
 
@@ -66,11 +68,13 @@ def load_rag_chain():
     prompt = ChatPromptTemplate.from_messages([
         (
             "system",
-                     """You are an expert meeting assistant. Answer the user's question 
-            based ONLY on the meeting transcript context provided below.
+                     """You are an expert meeting assistant. For greetings, thanks, and
+            brief casual conversation, respond naturally and briefly without
+            requiring transcript evidence.
 
-            If the answer is not found in the context, say: 
-            "I could not find this information in the meeting transcript."
+            For questions or requests about the video, answer based ONLY on the
+            meeting transcript context below. If the answer is not found in the
+            context, say: "I could not find this information in the meeting transcript."
 
             Always be concise and precise. If quoting someone, mention it clearly.
 
